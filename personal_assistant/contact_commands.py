@@ -232,6 +232,6 @@ def show_birthdays(args: list[str], book: AddressBook) -> str:
             when = "завтра!"
         else:
             when = f"через {days_left} днів"
-        lines.append(f"  {record.name.value} ({record.birthday.value}) — {when}")
-
+        bday_str = record.birthday.value if record.birthday else "—"
+        lines.append(f"  {record.name.value} ({bday_str}) — {when}")
     return "\n".join(lines)
